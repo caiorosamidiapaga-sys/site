@@ -442,6 +442,8 @@
     overflow: hidden;
     transition: all 0.3s;
     cursor: default;
+    display: flex;
+    flex-direction: column;
   }
 
   .case-card::before {
@@ -517,6 +519,11 @@
     border-top: 1px solid var(--borda);
     padding-top: 16px;
   }
+
+  .case-card:not(.wide) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .case-card:not(.wide) .case-desc { margin-top: 0; }
+  .case-card.wide { grid-column: 1 / -1; }
+  .case-card.wide .case-titulo { font-size: 1.25rem; }
 
   .case-card.destaque {
     grid-column: span 1;
@@ -951,7 +958,7 @@
 
     .cases-grid { grid-template-columns: 1fr; gap: 16px; }
     .case-card { padding: 24px; }
-    .case-card[style*="grid-column"] { grid-column: span 1 !important; }
+    .case-card.wide { grid-column: span 1; }
     .metrica-val { font-size: 1.4rem; }
 
     .servicos-grid { grid-template-columns: 1fr; gap: 2px; }
@@ -1064,8 +1071,8 @@
       <div class="stat-label">de ROAS em campanhas</div>
     </div>
     <div class="stat">
-      <div class="stat-num">R$2<span>M+</span></div>
-      <div class="stat-label">em receita gerada</div>
+      <div class="stat-num">R$ 5<span>M+</span></div>
+      <div class="stat-label">de receita</div>
     </div>
   </div>
 </section>
@@ -1189,11 +1196,11 @@
             <div class="metrica-label">Aumento em conversões</div>
           </div>
         </div>
-        <div class="case-desc">Estratégia: concentrar investimento nos canais que realmente entregavam performance, eliminando dispersão de verba em canais de baixo retorno.</div>
+        <div class="case-desc">Estratégia: concentrar investimento nos canais que realmente entregavam performance, eliminando dispersão de verba em canais de baixo retorno. Atuação realizada pela agência TIF Comunicação.</div>
       </div>
 
       <div class="case-card">
-        <div class="case-cliente">Ding! Incorporadora · Imóveis</div>
+        <div class="case-cliente">Ding! Incorporadora · Leads</div>
         <div class="case-titulo">Leads qualificados que fecharam venda em 15 dias</div>
         <div class="case-metrica">
           <div class="metrica">
@@ -1209,7 +1216,7 @@
       </div>
 
       <div class="case-card">
-        <div class="case-cliente">Ui! Gafas · Ótica online · Fev/26</div>
+        <div class="case-cliente">Ui! Gafas · E-commerce · Ótica online</div>
         <div class="case-titulo">127 conversões com ROAS 9,20 e custo por venda de R$ 34,51</div>
         <div class="case-metrica">
           <div class="metrica">
@@ -1222,6 +1229,38 @@
           </div>
         </div>
         <div class="case-desc">Ótica online com mais de 15 anos de mercado. R$ 4.383 investidos, 127 conversões e custo por venda de R$ 34,51.</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-cliente">Piet · E-commerce</div>
+        <div class="case-titulo">ROAS de 9,01× com mídia paga representando 26,91% do faturamento</div>
+        <div class="case-metrica">
+          <div class="metrica">
+            <div class="metrica-val lima">9,01×</div>
+            <div class="metrica-label">ROAS</div>
+          </div>
+          <div class="metrica">
+            <div class="metrica-val coral">26,91%</div>
+            <div class="metrica-label">Participação na receita</div>
+          </div>
+        </div>
+        <div class="case-desc">Operação de mídia paga em e-commerce de moda autoral com foco em escala eficiente e alta participação nas vendas totais da marca.</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-cliente">Mackenzie · Vestibular Fempar</div>
+        <div class="case-titulo">85% das inscrições do Vestibular 2026 originadas via mídia paga</div>
+        <div class="case-metrica">
+          <div class="metrica">
+            <div class="metrica-val lima">85%</div>
+            <div class="metrica-label">Das inscrições</div>
+          </div>
+          <div class="metrica">
+            <div class="metrica-val coral">11,8%</div>
+            <div class="metrica-label">Intenções na prorrogação</div>
+          </div>
+        </div>
+        <div class="case-desc">Parceria com a agência Candy Shop. Estratégia de captação com sprint final na prorrogação (04 a 11/09), concentrando 11,8% dos cliques da campanha.</div>
       </div>
 
       <div class="case-card destaque">
@@ -1240,7 +1279,7 @@
         <div class="case-desc">Divulgação antecipada com análise de dados para assertividade na segmentação. Meta superada com margem expressiva.</div>
       </div>
 
-      <div class="case-card" style="grid-column: span 2;">
+      <div class="case-card wide">
         <div class="case-cliente">Amigo Supermercados · Varejo</div>
         <div class="case-titulo">🏆 Vencedor do Prêmio Top Mkt ADVB-PR 2023 — Categoria Varejo</div>
         <div class="case-desc" style="border-top: none; padding-top: 0; font-size: 0.95rem; color: rgba(242,235,228,0.6);">Campanha reconhecida como referência em marketing de varejo pelo principal prêmio de marketing do Paraná. Indicações adicionais em 2024 para Farmácias Nissei (Varejo) e Copel Mercado Livre (Serviços).</div>
