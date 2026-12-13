@@ -67,6 +67,11 @@
 
   .nav-logo span { color: var(--coral); }
 
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: rgba(242,235,228,0.7); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--coral); }
+  @media (max-width: 900px) { .nav-links { display: none; } }
+
   .nav-cta {
     background: var(--coral);
     color: var(--preto);
@@ -157,8 +162,9 @@
   .hero-h1 {
     font-family: 'Bricolage Grotesque', sans-serif;
     font-weight: 800;
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
-    line-height: 1.05;
+    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+    line-height: 1.1;
+    text-wrap: balance;
     letter-spacing: -0.03em;
     margin-bottom: 28px;
     animation: fadeUp 0.6s 0.1s ease forwards;
@@ -195,10 +201,22 @@
     color: rgba(242,235,228,0.65);
     max-width: 560px;
     line-height: 1.7;
-    margin-bottom: 48px;
+    margin-bottom: 22px;
     animation: fadeUp 0.6s 0.2s ease forwards;
     opacity: 0;
   }
+
+  .hero-plat {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(242,235,228,0.5);
+    margin-bottom: 44px;
+    animation: fadeUp 0.6s 0.25s ease forwards;
+    opacity: 0;
+  }
+  .hero-plat i { font-style: normal; color: var(--coral); margin: 0 6px; }
 
   .hero-ctas {
     display: flex;
@@ -299,7 +317,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(242,235,228,0.3);
+    color: rgba(242,235,228,0.6);
     margin-bottom: 24px;
   }
 
@@ -315,16 +333,18 @@
 
   .logo-item {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: rgba(242,235,228,0.25);
+    font-weight: 800;
+    font-size: 1rem;
+    color: #F5F5F5;
+    opacity: 0.92;
     white-space: nowrap;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    transition: color 0.3s;
+    transition: color 0.25s, opacity 0.25s, transform 0.25s;
   }
 
-  .logo-item:hover { color: rgba(242,235,228,0.7); }
+  .logo-item:nth-child(even) { color: var(--coral); opacity: 0.7; font-weight: 700; }
+  .logo-item:nth-child(odd):hover { color: var(--coral); opacity: 1; transform: translateY(-2px); }
 
   @keyframes scroll {
     from { transform: translateX(0); }
@@ -530,6 +550,33 @@
     background: rgba(152,36,58,0.12);
     border-color: rgba(152,36,58,0.3);
   }
+
+  /* ── NA IMPRENSA ── */
+  .press-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .press-card {
+    display: flex; flex-direction: column; gap: 14px;
+    background: rgba(242,235,228,0.03);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 32px;
+    text-decoration: none;
+    color: var(--offwhite);
+    transition: all 0.3s;
+  }
+  .press-card:hover { border-color: rgba(255,105,98,0.3); background: rgba(255,105,98,0.05); transform: translateY(-4px); }
+  .press-veiculo {
+    align-self: flex-start;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--coral);
+    background: rgba(255,105,98,0.12);
+    border: 1px solid rgba(255,105,98,0.3);
+    padding: 4px 12px; border-radius: 100px;
+  }
+  .press-titulo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+  .press-resumo { font-size: 0.9rem; color: rgba(242,235,228,0.6); line-height: 1.6; }
+  .press-link { margin-top: auto; padding-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--coral); }
+  .press-card:hover .press-link { color: var(--offwhite); }
+  @media (max-width: 900px) { .press-grid { grid-template-columns: 1fr; gap: 16px; } .press-card { padding: 24px; } }
 
   /* ── SERVIÇOS ── */
   #servicos { background: rgba(22,56,66,0.15); }
@@ -937,11 +984,12 @@
     .nav-cta { padding: 8px 16px; font-size: 0.78rem; }
 
     #hero { padding: 90px 20px 60px; min-height: auto; }
-    .hero-h1 { font-size: 2.2rem; }
+    .hero-h1 { font-size: 1.9rem; }
     .hero-sub { font-size: 0.95rem; }
+    .hero-plat { font-size: 0.68rem; line-height: 1.9; margin-bottom: 32px; }
     .hero-ctas { flex-direction: column; }
     .btn-primary, .btn-secondary { width: 100%; text-align: center; justify-content: center; padding: 14px 24px; }
-    .hero-stats { position: static; margin-top: 40px; justify-content: space-between; flex-wrap: nowrap; gap: 0; right: auto; bottom: auto; width: 100%; border-top: 1px solid rgba(242,235,228,0.1); padding-top: 28px; }
+    .hero-stats { position: static; flex-direction: row; margin-top: 40px; justify-content: space-between; flex-wrap: nowrap; gap: 0; right: auto; bottom: auto; width: 100%; border-top: 1px solid rgba(242,235,228,0.1); padding-top: 28px; }
     .stat { text-align: center; flex: 1; }
     .stat + .stat { border-left: 1px solid rgba(242,235,228,0.1); }
     .stat-num { font-size: 1.4rem; }
@@ -988,7 +1036,7 @@
   }
 
   @media (max-width: 480px) {
-    .hero-h1 { font-size: 1.9rem; }
+    .hero-h1 { font-size: 1.65rem; }
     .processo-steps { grid-template-columns: 1fr; }
     .case-metrica { flex-wrap: wrap; gap: 16px; }
     .hero-stats { gap: 16px; }
@@ -1016,7 +1064,7 @@
   .sobre-destaques .destaque-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .destaque-num { font-size: 1.6rem; }
   .sobre-destaques { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .hero-badge { border-radius: 18px; text-align: left; }
+  .hero-badge { border-radius: 18px; text-align: left; align-self: flex-start; }
   @media (max-width: 900px) {
     .foto-badge { left: 8px; }
     .sobre-foto-wrap { max-width: 340px; }
@@ -1036,6 +1084,12 @@
       Caio<span style="color:#FF6962;">✦</span>Rosa
       <span style="font-family:'Onest',sans-serif;font-weight:400;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(242,235,228,0.45);margin-left:2px;">Mídia Paga</span>
     </span></div>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#cases">Cases</a>
+    <a href="#imprensa">Na imprensa</a>
+    <a href="#servicos">Serviços</a>
+  </div>
   <a href="https://api.whatsapp.com/send/?phone=5544991228420" target="_blank" class="nav-cta">Falar agora →</a>
 </nav>
 
@@ -1044,15 +1098,15 @@
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
-    <div class="hero-badge">Estratégia · Meta Ads · Google Ads · LinkedIn Ads · TikTok Ads · ChatGPT Ads</div>
+    <div class="hero-badge">Mídia paga com estratégia, análise e resultado</div>
     <h1 class="hero-h1">
-      Mídia paga com<br>
-      <em>estratégia</em>, análise<br>
-      e <span class="underline-lima">resultado</span>.
+      Sua mídia paga precisa de mais do que campanhas no ar.<br>
+      <em>Precisa de alguém olhando por ela.</em>
     </h1>
     <p class="hero-sub">
-      Campanhas que convertem no Meta, Google, LinkedIn, TikTok e ChatGPT Ads.<br>Estratégia antes de qualquer clique. Resultado antes de qualquer relatório.
+      Gestão de campanhas, acompanhamento próximo e decisões orientadas por dados para transformar investimento em oportunidades de negócio.
     </p>
+    <div class="hero-plat">Meta Ads <i>·</i> Google Ads <i>·</i> LinkedIn Ads <i>·</i> TikTok Ads <i>·</i> ChatGPT Ads</div>
     <div class="hero-ctas">
       <a href="https://api.whatsapp.com/send/?phone=5544991228420" target="_blank" class="btn-primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1228,7 +1282,7 @@
             <div class="metrica-label">Custo/conversão</div>
           </div>
         </div>
-        <div class="case-desc">Ótica online com mais de 15 anos de mercado. R$ 4.383 investidos, 127 conversões e custo por venda de R$ 34,51.</div>
+        <div class="case-desc">Ótica online com mais de 15 anos de mercado. Estratégia desenhada com foco em assertividade criativa, combinando marketing de influência, ações promocionais e rotina semanal de testes de criativos para escalar resultados.</div>
       </div>
 
       <div class="case-card">
@@ -1285,6 +1339,41 @@
         <div class="case-desc" style="border-top: none; padding-top: 0; font-size: 0.95rem; color: rgba(242,235,228,0.6);">Campanha reconhecida como referência em marketing de varejo pelo principal prêmio de marketing do Paraná. Indicações adicionais em 2024 para Farmácias Nissei (Varejo) e Copel Mercado Livre (Serviços).</div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- NA IMPRENSA -->
+<section id="imprensa">
+  <div class="container">
+    <span class="section-tag">Na imprensa</span>
+    <h2 class="section-title reveal">Projetos que<br>viraram notícia.</h2>
+    <p class="section-sub reveal">Matérias publicadas na imprensa sobre marcas e projetos que atendo ou atendi.</p>
+    <div class="press-grid reveal">
+      <a class="press-card" href="https://www.abcdacomunicacao.com.br/duetto-aposta-no-humor-para-transformar-papel-higienico-em-protagonista-do-natal/" target="_blank" rel="noopener noreferrer">
+        <span class="press-veiculo">ABC da Comunicação</span>
+        <div class="press-titulo">Duetto aposta no humor para transformar papel higiênico em protagonista do Natal</div>
+        <div class="press-resumo">Cobertura da campanha de Natal da Duetto, que usa o humor para colocar o papel higiênico em primeiro plano.</div>
+        <span class="press-link">Ler matéria ↗</span>
+      </a>
+      <a class="press-card" href="https://www.gazetadopovo.com.br/vozes/parana-sa/estetica-automotiva-cadillac-cresce-40/" target="_blank" rel="noopener noreferrer">
+        <span class="press-veiculo">Gazeta do Povo · Paraná S/A</span>
+        <div class="press-titulo">Estética automotiva Cadillac cresce 40%</div>
+        <div class="press-resumo">Matéria da coluna Paraná S/A sobre o crescimento de 40% da Cadillac no segmento de estética automotiva.</div>
+        <span class="press-link">Ler matéria ↗</span>
+      </a>
+      <a class="press-card" href="https://topview.com.br/fashion/moda/piet-lanca-colecao-dialogues-que-usa-estampas-como-manifesto/" target="_blank" rel="noopener noreferrer">
+        <span class="press-veiculo">TOPVIEW</span>
+        <div class="press-titulo">PIET lança coleção "Dialogues" que usa estampas como manifesto</div>
+        <div class="press-resumo">Lançamento da coleção Dialogues, da marca de moda autoral PIET, construída em torno das estampas.</div>
+        <span class="press-link">Ler matéria ↗</span>
+      </a>
+      <a class="press-card" href="https://hojepr.com/ballet-classico-o-quebra-nozes-tera-sessao-especial-na-opera-de-arame/" target="_blank" rel="noopener noreferrer">
+        <span class="press-veiculo">HojePR</span>
+        <div class="press-titulo">Ballet clássico "O Quebra-Nozes" terá sessão especial na Ópera de Arame</div>
+        <div class="press-resumo">Divulgação da sessão especial do clássico ballet de fim de ano na Ópera de Arame, em Curitiba.</div>
+        <span class="press-link">Ler matéria ↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1360,37 +1449,37 @@
       <div class="dif-item">
         <div class="dif-num">01</div>
         <div class="dif-titulo">Estratégia antes da execução</div>
-        <div class="dif-desc">Cada projeto começa pelo entendimento do negócio, do funil de vendas e dos objetivos do cliente. Mídia paga é um meio — o fim é resultado sustentável.</div>
+        <div class="dif-desc">Cada projeto começa pelo entendimento do negócio, do funil de vendas e dos objetivos do cliente. Mídia paga é um meio. O fim é resultado sustentável.</div>
       </div>
 
       <div class="dif-item">
         <div class="dif-num">02</div>
         <div class="dif-titulo">Decisões baseadas em dados</div>
-        <div class="dif-desc">Análise contínua de performance para identificar padrões, oportunidades e pontos de melhoria — com transparência total no acompanhamento dos resultados.</div>
+        <div class="dif-desc">Análise contínua de performance para identificar padrões, oportunidades e pontos de melhoria, com transparência total no acompanhamento dos resultados.</div>
       </div>
 
       <div class="dif-item">
         <div class="dif-num">03</div>
-        <div class="dif-titulo">Experiência em múltiplos segmentos</div>
-        <div class="dif-desc">E-commerce, imóveis, varejo, serviços, eventos, educação. Cada segmento tem sua dinâmica — e essa bagagem gera estratégias mais inteligentes.</div>
+        <div class="dif-titulo">Experiência em diversos segmentos</div>
+        <div class="dif-desc">E-commerce, imóveis, varejo, serviços, eventos, educação. Cada segmento tem sua dinâmica, e essa bagagem gera estratégias mais inteligentes.</div>
       </div>
 
       <div class="dif-item">
         <div class="dif-num">04</div>
         <div class="dif-titulo">Transparência e proximidade</div>
-        <div class="dif-desc">Relatórios com contexto estratégico, reuniões periódicas e alinhamento constante com o time comercial. Sem métricas de vaidade — só o que importa para o negócio.</div>
+        <div class="dif-desc">Relatórios com contexto estratégico, reuniões periódicas e alinhamento constante com o time comercial. Sem métricas de vaidade. Só o que importa para o negócio.</div>
       </div>
 
       <div class="dif-item">
         <div class="dif-num">05</div>
         <div class="dif-titulo">Reconhecimento de mercado</div>
-        <div class="dif-desc">Indicado e vencedor do Prêmio Top Mkt ADVB-PR em três anos consecutivos — o maior prêmio de marketing do Paraná.</div>
+        <div class="dif-desc">Vencedor do Prêmio Top Mkt ADVB-PR 2023 e indicado em 2024, o maior prêmio de marketing do Paraná.</div>
       </div>
 
       <div class="dif-item">
         <div class="dif-num">06</div>
         <div class="dif-titulo">Parceria de longo prazo</div>
-        <div class="dif-desc">Atendo um número selecionado de clientes para garantir dedicação e proximidade reais. O relacionamento é direto, sem intermediários — porque bons resultados se constroem com confiança.</div>
+        <div class="dif-desc">Atendo um número selecionado de clientes para garantir dedicação e proximidade reais. O relacionamento é direto, porque bons resultados se constroem com confiança.</div>
       </div>
 
     </div>
@@ -1499,7 +1588,7 @@
   <div class="footer-logo"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-0.03em;color:rgba(242,235,228,0.4);display:flex;align-items:center;gap:5px;">
       Caio<span style="color:rgba(255,105,98,0.5);">✦</span>Rosa
     </span></div>
-  <div class="footer-copy">© 2026 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3251535b5d405d41531c5f5b565b534253555372555f535b5e1c515d5f">[email&#160;protected]</a> · (44) 99122-8420</div>
+  <div class="footer-copy">© 2026 · <a href="mailto:midia@caiorosamidiapaga.com.br" style="color:inherit;text-decoration:none;">midia@caiorosamidiapaga.com.br</a> · (44) 99122-8420</div>
 </footer>
 
 <!-- FLOATING WPP -->
@@ -1507,7 +1596,7 @@
   <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
